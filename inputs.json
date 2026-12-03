@@ -1,0 +1,88 @@
+{
+  "fittings": [
+    {
+      "id": "u1",
+      "left": "B1",
+      "right": "B2",
+      "board": "S1",
+      "jig": "j-a"
+    },
+    {
+      "id": "u2",
+      "left": "B3",
+      "right": "B2",
+      "board": "S1",
+      "jig": "j-b"
+    }
+  ],
+  "bench": [
+    {
+      "id": "e1",
+      "unit": "legacy",
+      "trial": "u1",
+      "kind": "loaded"
+    },
+    {
+      "id": "e2",
+      "unit": "new",
+      "trial": "u1",
+      "kind": "measured",
+      "side": "right",
+      "result": "pass"
+    },
+    {
+      "id": "e3",
+      "unit": "new",
+      "trial": "u2",
+      "kind": "measured",
+      "side": "left",
+      "result": "pass"
+    }
+  ],
+  "handoff": [
+    {
+      "id": "h1",
+      "kind": "taken",
+      "components": [
+        "B1",
+        "B2",
+        "S1"
+      ],
+      "class": "G"
+    },
+    {
+      "id": "h2",
+      "kind": "returned",
+      "components": [
+        "B1"
+      ],
+      "class": "G"
+    }
+  ],
+  "classes": [
+    {
+      "id": "G",
+      "need": "pair",
+      "time": [
+        10,
+        26
+      ]
+    },
+    {
+      "id": "H",
+      "need": "single",
+      "time": [
+        19,
+        32
+      ]
+    }
+  ],
+  "siteTest": [
+    {
+      "id": "s1",
+      "trial": "u2",
+      "kind": "asked",
+      "at": 19
+    }
+  ]
+}
