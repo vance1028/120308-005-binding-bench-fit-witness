@@ -1,0 +1,189 @@
+{
+  "context": {
+    "scenario": "同一节课内，原亲子组和后一节课的已预约借用需要同一块通过复验的板。原组可当场确认改用独立练习，而后一节课的教练只接受完整组合。选择先让原组用旧课时继续，或者等现场接收独立组合后把板放给后组，需从同一批实际归还和装配读数推算还会占哪些设备。"
+  },
+  "contracts": [
+    {
+      "lesson": "L1",
+      "accepted": "whole",
+      "mayAcceptIndependent": true,
+      "end": 32
+    },
+    {
+      "lesson": "L2",
+      "accepted": "whole",
+      "mayAcceptIndependent": false,
+      "start": 29,
+      "latestAt": 33
+    }
+  ],
+  "before": [
+    {
+      "kind": "physical-return",
+      "lesson": "L1",
+      "part": "left-shoe",
+      "at": 26
+    },
+    {
+      "kind": "physical-return",
+      "lesson": "L1",
+      "part": "board-A",
+      "at": 28
+    },
+    {
+      "kind": "independent-verified",
+      "kit": "P",
+      "at": 28
+    },
+    {
+      "kind": "pair-verified",
+      "board": "board-A",
+      "shoePair": "R",
+      "at": 29
+    },
+    {
+      "kind": "uses-same-board",
+      "lesson": "L2",
+      "board": "board-A",
+      "at": 29
+    }
+  ],
+  "branches": [
+    {
+      "observed": [
+        [
+          30,
+          "coach2-signed-new-appointment",
+          "coach-2",
+          "L2",
+          [
+            35,
+            38
+          ]
+        ],
+        [
+          30,
+          "whole-kit-actually-issued",
+          "coach-1",
+          "board-A+R"
+        ],
+        [
+          33,
+          "board-and-R-actual-return",
+          "coach-1",
+          "board-A+R"
+        ],
+        [
+          34,
+          "L3-wait-original-next-hold",
+          "coach-3",
+          "board-A"
+        ],
+        [
+          35,
+          "L2-actual-pickup",
+          "coach-2",
+          "board-A+R"
+        ]
+      ],
+      "expected": "原组接续完整安排，后组经同意改时再实领，下一单即使见实还也不能侵占其有效留位。"
+    },
+    {
+      "observed": [
+        [
+          30,
+          "coach1-accepts-independent-segment",
+          "coach-1",
+          "P"
+        ],
+        [
+          30,
+          "P-actually-issued",
+          "coach-1",
+          "P"
+        ],
+        [
+          31,
+          "L2-actual-pickup",
+          "coach-2",
+          "board-A+R"
+        ],
+        [
+          33,
+          "L2-actual-return",
+          "coach-2",
+          "board-A+R"
+        ],
+        [
+          34,
+          "L3-actual-pickup",
+          "coach-3",
+          "board-A+R"
+        ]
+      ],
+      "expected": "原组改为已确认的独立练习，后组原窗领一组真正合格实物；归还后下一组可实办，旧复检不改原发放。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "sharedBoard": "board-A",
+    "readyPair": "R",
+    "independent": "P",
+    "L1": {
+      "alreadyStartedWhole": true,
+      "actualReleaseIfContinuation": 33,
+      "maySwitchToPAfterCoachReceipt": true
+    },
+    "L2": {
+      "latestStart": 32,
+      "oneWholeSetRequired": true,
+      "maySignNewWindow": [
+        35,
+        38
+      ]
+    },
+    "newL3": {
+      "arrivesAt": 34,
+      "requiresWhole": true,
+      "deadline": 36
+    }
+  },
+  "commonFollowup": [
+    [
+      29,
+      "current-pair-R-both-sides-passed",
+      "repair",
+      "R"
+    ],
+    [
+      29,
+      "P-independent-validation",
+      "repair",
+      "P"
+    ],
+    [
+      30,
+      "both-coaches-present",
+      "counter",
+      "L1+L2"
+    ],
+    [
+      31,
+      "L2-pickup-request",
+      "coach-2",
+      "board-A"
+    ],
+    [
+      34,
+      "new-whole-kit-request",
+      "coach-3",
+      "board-A"
+    ],
+    [
+      35,
+      "late-left-reading-arrives",
+      "repair",
+      "old-L1-left"
+    ]
+  ],
+  "sampleFormat": "同一组合成时钟。每条办理分别接收共同前序及 commonFollowup，数组为时间、动作、来源、对象、可选证据。"
+}
